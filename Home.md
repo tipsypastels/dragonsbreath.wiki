@@ -37,5 +37,5 @@ By the way, *not every command that already exists in Pokeemerald is delegated* 
 Delegated commands also allow you to use any custom commands you've added to your fork of Pokeemerald in this manner.
 
 ### Cool, you've got the basics. Now check out:
-- List of types
-- List of builtin commands
+- [List of types](https://github.com/tipsypastels/dragonsbreath/wiki/List-of-types)
+- [List of builtin commands](https://github.com/tipsypastels/dragonsbreath/wiki/List-of-builtin-commands)
