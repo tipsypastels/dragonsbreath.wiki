@@ -1,1 +1,70 @@
-TODO
+Remember that just because a command is not on the list doesn't mean you can't use it! See the notes on builtin and delegated commands on the wiki index.
+
+## `else`
+Else takes no parameters and must have children. Technically speaking, else does nothing at all - its children appear unchanged in the output. This is because `if` and `elseif` transpile to `goto_if_*` calls, so the else case does not need to be wrapped in any special way.
+
+## `elseif`
+See `if`.
+
+## `end`
+End takes no parameters and no children. It immediately crashes the transpiler when used, as a reminder that Dragonsbreath does not use `end` statements to delimit scripts, but instead delimits on whitespace.
+
+## `if`
+If takes one parameter, which must be of type `eq`/`ge`/`gt`/`le`/`lt`. It must have children. If the left side of the conditional is of type `token`, it will assume that is a buffer or check command and output it onto the line before. For example:
+```dragonsbreath
+if checkplayergender is FEMALE
+  code_here
+```
+becomes
+```pokeemerald
+checkplayergender
+compare VAR_RESULT, FEMALE
+goto_if_eq whatever_the_script_name_is
+```
+In this way you can write one-line if statements with buffered commands. Of course, you don't have to do this, and I actually prefer not to because I like my code to read like English. If you want to aim for that, you can write:
+```dragonsbreath
+checkplayergender
+if it is FEMALE
+  code_here
+```
+This compiles into the exact same result as above.
+
+## `say`
+Say is the simplest way to output text. Instead of having to create a separate text script and `msgbox` to it, it allows you to write text inside the normal flow of the script. Say takes one parameter of type string, and one optional parameter of type constant. It cannot have children.
+
+If you pass in a second parameter, it will become the msgbox type, such as `MSGBOX_SIGN`. If you leave it out, it will default to `MSGBOX_DEFAULT`.
+
+Say does not automatically insert end-of-line symbols like $, \n, \p, etc. For now you must do that manually as in Pokeemerald.
+
+If multiple `say` commands are grouped together side-by-side, they will appear in the same text script in the final output, rather than all getting their own text scripts. This is called "command bundling". A quick example:
+```dragonsbreath
+script My_Script
+  say "Hello\n"
+  say "World$"
+```
+This will output:
+```pokeemerald
+MyScript::
+  msgbox _MyScript_Subscript_Text_0, MSGBOX_DEFAULT
+  end
+
+_MyScript_Subscript_Text_0:
+  .string "Hello\n"
+  .string "World$"
+```
+
+## `using_msgbox`
+`using_msgbox` takes one parameter (a constant) and must have children. This command is useful if you want to group together a series of nonstandard `say` commands with a msgbox other than `MSGBOX_DEFAULT`. For example, instead of writing:
+```dragonsbreath
+say "Hello\n", MSGBOX_SIGN
+say "this is\l", MSGBOX_SIGN
+say "a sign.$", MSGBOX_SIGN
+```
+You can write:
+```dragonsbreath
+using_msgbox MSGBOX_SIGN
+  say "Hello\n", MSGBOX_SIGN
+  say "this is\l", MSGBOX_SIGN
+  say "a sign.$", MSGBOX_SIGN
+```
+Note that the effect of setting the current messagebox *only applies to the commands yielded to it*. Do not rely on `uisng_msgbox` setting the default messagebox for other parts of the script - any code that relies on `using_msgbox` should be a child of it.
