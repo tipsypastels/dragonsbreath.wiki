@@ -39,7 +39,7 @@ Will become:
 ```pokeemerald
 lock
 hello
-end
+release
 ```
 Otherwise, you can use lock and release normally and not pass children to them.
 
