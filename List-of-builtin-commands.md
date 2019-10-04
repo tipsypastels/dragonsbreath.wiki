@@ -9,6 +9,9 @@ See `if`. Aliased as `elif`.
 ## `end`
 End takes no parameters and no children. It immediately crashes the transpiler when used, as a reminder that Dragonsbreath does not use `end` statements to delimit scripts, but instead delimits on whitespace.
 
+## `givemon`
+Givemon works identically to its use in Pokeemerald, except that all but the first two parameters are optional. Therefore, you can just do `givemon PSYDUCK, 5` and the `ITEM_NONE` and unknowns will be added automatically. You can also manually specify those values in exactly the same was a Pokeemerald.
+
 ## `if`
 If takes one parameter, which must be of type `eq`/`ge`/`gt`/`le`/`lt`. It must have children. If the left side of the conditional is of type `token`, it will assume that is a buffer or check command and output it onto the line before. For example:
 ```dragonsbreath
