@@ -3,8 +3,8 @@ Remember that just because a command is not on the list doesn't mean you can't u
 ## `else`
 Else takes no parameters and must have children. Technically speaking, else does nothing at all - its children appear unchanged in the output. This is because `if` and `elseif` transpile to `goto_if_*` calls, so the else case does not need to be wrapped in any special way.
 
-## `elseif`
-See `if`.
+## `else_if`
+See `if`. Aliased as `elif`.
 
 ## `end`
 End takes no parameters and no children. It immediately crashes the transpiler when used, as a reminder that Dragonsbreath does not use `end` statements to delimit scripts, but instead delimits on whitespace.
