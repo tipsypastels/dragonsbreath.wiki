@@ -36,6 +36,8 @@ By the way, *not every command that already exists in Pokeemerald is delegated* 
 
 Delegated commands also allow you to use any custom commands you've added to your fork of Pokeemerald in this manner.
 
+Footnote: The parameters to delegated commands are still converted in the final output. For example, `it` will always be converted to `VAR_RESULT` even if used as a parameter to a delegated command. However, you could misuse this by attempting to pass a composite type like `eq` to a delegated command, which would become JavaScript's weird object stringification `[object Object]` in the output and fail in the Pokeemerald build step. With great power comes great responsibility. For more information on types see list of types below.
+
 ### Cool, you've got the basics. Now check out:
 - [List of types](https://github.com/tipsypastels/dragonsbreath/wiki/List-of-types)
 - [List of builtin commands](https://github.com/tipsypastels/dragonsbreath/wiki/List-of-builtin-commands)
