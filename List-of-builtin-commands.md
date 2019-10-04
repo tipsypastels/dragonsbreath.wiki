@@ -29,6 +29,20 @@ if it is FEMALE
 ```
 This compiles into the exact same result as above.
 
+## `lock`
+Lock functions identically to its usage in Pokeemerald, with one exception: if lock is passed children (which is optional), it will automatically add `release` at the end of those children in the final output. For example:
+```dragonsbreath
+lock
+  hello
+```
+Will become:
+```pokeemerald
+lock
+hello
+end
+```
+Otherwise, you can use lock and release normally and not pass children to them.
+
 ## `say`
 Say is the simplest way to output text. Instead of having to create a separate text script and `msgbox` to it, it allows you to write text inside the normal flow of the script. Say takes one parameter of type string, and one optional parameter of type constant. It cannot have children.
 
