@@ -77,8 +77,8 @@ say "a sign.$", MSGBOX_SIGN
 You can write:
 ```dragonsbreath
 using_msgbox MSGBOX_SIGN
-  say "Hello\n", MSGBOX_SIGN
-  say "this is\l", MSGBOX_SIGN
-  say "a sign.$", MSGBOX_SIGN
+  say "Hello\n"
+  say "this is\l"
+  say "a sign.$"
 ```
 Note that the effect of setting the current messagebox *only applies to the commands yielded to it*. Do not rely on `uisng_msgbox` setting the default messagebox for other parts of the script - any code that relies on `using_msgbox` should be a child of it.
