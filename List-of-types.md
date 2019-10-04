@@ -51,9 +51,9 @@ A token is a string with no spaces that is not inside quotes. These are uncommon
 ### `le`
 > **Example:** 4 <= 4
 
-`le` represents a less-than-or-equals check. It is written as two primitive types, separated by their `<=`, or `le`. 
+`le` represents a less-than-or-equals check. It is written as two primitive types, separated by `<=`, or `le`. 
 
 ### `ge`
 > **Example:** 5 >= 5
 
-`ge` represents a greater-than-or-equals check. It is written as two primitive types, separated by their `>=`, or `ge`. 
+`ge` represents a greater-than-or-equals check. It is written as two primitive types, separated by `>=`, or `ge`. 
