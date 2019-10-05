@@ -46,6 +46,19 @@ release
 ```
 Otherwise, you can use lock and release normally and not pass children to them.
 
+## `move_and_wait`
+Same as `move`, but automatically adds a `waitmovement` at the end with the event ID in question. See `move`.
+
+## `move`
+Move is Dragonsbreath's version of applymovement. It takes one parameter, the id of the event to move. To move the player, you can use `move player`. Move must have children, and those children are the movement commands in question. For example:
+```dragonsbreath
+script MyMovement
+  move 1
+    walk_up
+    walk_right
+```
+Do not add `step_end` at the end of your movement - it is added automatically.
+
 ## `say`
 Say is the simplest way to output text. Instead of having to create a separate text script and `msgbox` to it, it allows you to write text inside the normal flow of the script. Say takes one parameter of type string, and one optional parameter of type constant. It cannot have children.
 
