@@ -32,6 +32,8 @@ if it is FEMALE
 ```
 This compiles into the exact same result as above.
 
+It's important to note that `if` is transpiled into `goto_if_*`, *not* `call_if_*`. This means any statements after the conditional block will not be run if the body of the if is evaluated. I chose this because it seems to match the structure of Pokeemerald scripts, but it's very different from real programming languages - if statements do not typically halt the execution of code after them just by evaluating true. I am open to feedback on this.
+
 ## `lock`
 Lock functions identically to its usage in Pokeemerald, with one exception: if lock is passed children (which is optional), it will automatically add `release` at the end of those children in the final output. For example:
 ```dragonsbreath
