@@ -1,3 +1,15 @@
+- [else](#else)
+- [else_if](#else_if)
+- [end](#end)
+- [givemon](#givemon)
+- [if](#if)
+- [lock](#lock)
+- [move_and_wait](#move_and_wait)
+- [move](#move)
+- [say](#say)
+- [script](#script)
+- [using_msgbox](#using_msgbox)
+
 Remember that just because a command is not on the list doesn't mean you can't use it! See the notes on builtin and delegated commands on the wiki index.
 
 ## `else`
@@ -84,6 +96,9 @@ _MyScript_Subscript_Text_0:
   .string "Hello\n"
   .string "World$"
 ```
+
+## `script`
+`script` is the top-level command. It takes one parameter (a token) and must have children. All other Dragonsbreath code must be yielded to a script. Don't add `end` to the end of your scripts - Dragonsbreath knows to add that for you.
 
 ## `using_msgbox`
 `using_msgbox` takes one parameter (a constant) and must have children. This command is useful if you want to group together a series of nonstandard `say` commands with a msgbox other than `MSGBOX_DEFAULT`. For example, instead of writing:
