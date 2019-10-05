@@ -3,6 +3,7 @@
 - [end](#end)
 - [givemon](#givemon)
 - [if](#if)
+- [lockall](#lockall)
 - [lock](#lock)
 - [move_and_wait](#move_and_wait)
 - [move](#move)
@@ -45,6 +46,9 @@ if it is FEMALE
 This compiles into the exact same result as above.
 
 It's important to note that `if` is transpiled into `goto_if_*`, *not* `call_if_*`. This means any statements after the conditional block will not be run if the body of the if is evaluated. I chose this because it seems to match the typical structure of Pokeemerald scripts, but it's very different from real programming languages - if statements do not typically halt the execution of code after them just by evaluating true. I am open to feedback on this. If someone can think of a way to get simple if/else_if/else chains working with `call_if_*` within the limits of Pokeemerald's scripting (which this of course has to transpile to) I think I'd switch to it.
+
+## `lockall`
+Same semantics as `lock`, but with `lockall` and `releaseall`. See `lock`.
 
 ## `lock`
 Lock functions identically to its usage in Pokeemerald, with one exception: if lock is passed children (which is optional), it will automatically add `release` at the end of those children in the final output. For example:
