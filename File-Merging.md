@@ -1,0 +1,3 @@
+When adopting Dragonsbreath for my hack, I found myself not sure how to best use it - I didn't want to rewrite all the existing Emerald scripts in Dragonsbreath, but I wanted to use it for any new stuff, potentially stuff in the same file. So, I added support for file merging to Dragonsbreath.
+
+When the transpiler runs, it finds all files that end in `.dbr` and transpiles them, then copies the contents into an equivalently named `.inc` file. But! If there's already an existing `.inc` file there, it will try to cleanly merge the Dragonsbreath output into the existing file. Any scripts with the same name as the ones in the Dragonsbreath file will be overwritten, any others will be unchanged. This lets you use Dragonsbreath in your projects without rewriting existing code!
