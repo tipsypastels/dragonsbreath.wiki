@@ -1,3 +1,4 @@
+- [choose_randomly](#choose_randomly)
 - [else](#else)
 - [else_if](#else_if)
 - [end](#end)
@@ -7,11 +8,27 @@
 - [lock](#lock)
 - [move_and_wait](#move_and_wait)
 - [move](#move)
+- [option](#option)
+- [return](#return)
 - [say](#say)
 - [script](#script)
 - [using_msgbox](#using_msgbox)
 
 Remember that just because a command is not on the list doesn't mean you can't use it! See the notes on builtin and delegated commands on the wiki index.
+
+## `choose_randomly`
+`choose_randomly` provides an easy interface for random choices with equal likelihood. It's used like this:
+```dragonsbreath
+script MyRandomChoice
+  choose_randomly
+    option
+     say "hello"
+    option
+     say "goodbye"
+    option
+     say "i can't decide"
+```
+All the direct children of `choose_randomly` must be `option` so Dragonsbreath can tell them apart. Each option block can contain as much complexity as it needs - they don't need to contain one-liners. `choose_randomly` is transpiled into a call to `random` and a `switch` statement.
 
 ## `else`
 Else takes no parameters and must have children. Technically speaking, else does nothing at all - its children appear unchanged in the output. This is because `if` and `elseif` transpile to `goto_if_*` calls, so the else case does not need to be wrapped in any special way.
@@ -76,6 +93,12 @@ script MyMovement
     walk_right
 ```
 Do not add `step_end` at the end of your movement - it is added automatically.
+
+## `option`
+`option` is used to provide a random choice to the `choose_randomly` command. It takes no parameters and must have children. For a usage example, see `choose_randomly`.
+
+## `return`
+`return` is unchanged from its meaning in Pokeemerald. However, it's worth noting - if `return` is the final command of a script, Dragonsbreath will not insert the final `end`.
 
 ## `say`
 Say is the simplest way to output text. Instead of having to create a separate text script and `msgbox` to it, it allows you to write text inside the normal flow of the script. Say takes one parameter of type string, and one optional parameter of type constant. It cannot have children.
