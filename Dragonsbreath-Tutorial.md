@@ -31,6 +31,7 @@ script YesNoScriptVerbose
     say "Yes! You get it!$"
   else
     say "Ugh.$"
+```
 
 ## Random
 It's often useful to have scripts with random branching. Normally this would be done with the `random` and `switch` statements. In Dragonsbreath, you have the `choose_randomly` statement to allow you to create random choices inline.
