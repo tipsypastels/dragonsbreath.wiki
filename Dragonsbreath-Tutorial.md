@@ -58,7 +58,7 @@ script GuyWhoCantMakeUpHisMindAndWantsToTalkkAboutIt
       say "My favourite colour is green!\n"
       say "Do you also like green?$"
 ```
-`option` groups all commands yielded to it into a single choice.
+`option` groups all commands yielded to it into a single choice. You can mix `option` with other single commands inside a `choose_randomly`.
 
 ## Movement
 Movement is done using the `move` command and an event id. Like so:
